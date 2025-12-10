@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Prediksi Cuaca (SVR & XGBoost)</h2>
+
+<form method="POST">
+    <label>Pilih Stasiun:</label>
+    <select name="stasiun" required>
+        {% for g in stasiun_list %}
+        <option value="{{ g }}" {% if selected_stasiun == g %}selected{% endif %}>{{ g }}</option>
+        {% endfor %}
+    </select>
+    <label>Pilih Tanggal:</label>
+    <input type="date" name="tanggal" required
+           value="{% if selected_date %}{{ selected_date }}{% else %}{{ today }}{% endif %}">
+    <button type="submit">Prediksi</button>
+</form>
+
+{% if result %}
+    <h3>Hasil Prediksi: {{ selected_stasiun }} ({{ selected_date | datetimeformat }})</h3>
+    {% if result.error %}
+        <p style="color:red">{{ result.error }}</p>
+    {% else %}
+        <table border="1" cellpadding="5" cellspacing="0">
+            <tr>
+                <th>Target</th>
+                <th>SVR</th>
+                <th>XGBoost</th>
+            </tr>
+            {% for key, val in result.items() %}
+            {% if key == 'TN' %}
+                {% set key_label = 'Suhu Minimum' %}
+            {% elif key == 'TX' %}
+                {% set key_label = 'Suhu Maksimum' %}
+            {% elif key == 'TAVG' %}
+                {% set key_label = 'Suhu Rata-rata' %}
+            {% elif key == 'RH_AVG' %}
+                {% set key_label = 'Kelembapan Rata-rata' %}
+            {% elif key == 'RR' %}
+                {% set key_label = 'Curah Hujan' %}
+            {% elif key == 'SS' %}
+                {% set key_label = 'Lama Penyinaran' %}
+            {% elif key == 'FF_X' %}
+                {% set key_label = 'Kecepatan Angin Maksimum' %}
+            {% elif key == 'FF_AVG' %}
+                {% set key_label = 'Kecepatan Angin Rata-rata' %}
+            {% else %}
+                {% set key_label = key %}
+            {% endif %}
+            <tr>
+                <td>{{ key_label }}</td>
+                <td style="text-align:center;">{{ 0 if val.svr < 0 else val.svr }}</td>
+                <td style="text-align:center;">{{ 0 if val.xgb < 0 else val.xgb }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+{% endif %}
+{% endblock %}

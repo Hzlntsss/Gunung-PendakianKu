@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}Gunung Ijen{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+    <a href="{{ url_for('gununggede_page') }}">&larr; Kembali</a>
+    <a href="{{ url_for('gunungkelud_page')}}">Berikutnya &rarr;</a>
+</div>
+
+<h1>Gunung Ijen</h1>
+
+<p style="text-align: justify;">
+Gunung Ijen adalah stratovolcano aktif yang terletak di perbatasan Kabupaten Banyuwangi dan Bondowoso, Jawa Timur, dengan ketinggian sekitar 2.386 mdpl. Gunung ini terkenal dengan fenomena alam langka berupa blue fire (api biru) dan danau kawah asam terbesar di dunia, yang menjadi daya tarik utama bagi wisatawan dan peneliti geologi.
+
+Pendakian menuju Kawah Ijen dimulai dari Pos Paltuding, dengan waktu tempuh sekitar 2–3 jam melalui medan berbatu dan tanjakan curam. Pendaki biasanya memulai perjalanan pada tengah malam untuk menyaksikan blue fire antara pukul 01.00-04.00 WIB.
+</p>
+
+<img src="{{ url_for('static', filename='Gambar Gunung/Ijen.jpg') }}" 
+     alt="Gunung Ijen"
+     style="width:80%; max-width:600px; border-radius:10px; margin:15px 0; display:block; margin-left:auto; margin-right:auto;">
+
+
+{% endblock %}

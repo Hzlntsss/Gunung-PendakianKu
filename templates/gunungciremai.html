@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}Gunung Ciremai{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+    <a href="{{ url_for('gunungbromo_page') }}">&larr; Kembali</a>
+    <a href="{{ url_for('gununggede_page')}}">Berikutnya &rarr;</a>
+</div>
+
+<h1>Gunung Ciremai</h1>
+
+<p style="text-align: justify;">
+Gunung Ciremai, juga dikenal sebagai Gunung Ceremai, merupakan gunung api stratovolcano yang terletak di perbatasan Kabupaten Kuningan dan Majalengka, Provinsi Jawa Barat, Indonesia. 
+Dengan ketinggian mencapai 3.078 meter di atas permukaan laut (mdpl), Ciremai adalah puncak tertinggi di Jawa Barat. Gunung ini memiliki kawah di puncaknya dengan diameter sekitar 500 meter, yang menunjukkan aktivitas vulkanik masa lalu. 
+Meskipun tidak ada aktivitas erupsi besar dalam beberapa dekade terakhir, Ciremai tetap menjadi gunung api aktif dengan potensi bahaya yang perlu diwaspadai oleh para pendaki.
+</p>
+
+<img src="{{ url_for('static', filename='Gambar Gunung/Ciremai.jpg') }}" 
+     alt="Gunung Ciremai"
+     style="width:80%; max-width:600px; border-radius:10px; margin:15px 0; display:block; margin-left:auto; margin-right:auto;">
+
+
+{% endblock %}

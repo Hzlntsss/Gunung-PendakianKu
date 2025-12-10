@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}Gunung Semeru{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+    <a href="{{ url_for('gunungsalak_page') }}">&larr; Kembali</a>
+    <a href="{{ url_for('gunungslamet_page')}}">Berikutnya &rarr;</a>
+</div>
+
+<h1>Gunung Semeru</h1>
+
+<p style="text-align: justify;">
+    Gunung Semeru, atau dikenal juga sebagai Mahameru, merupakan gunung berapi stratovolcano aktif tertinggi di Pulau Jawa dengan ketinggian 3.676 mdpl, terletak di Kabupaten Lumajang, Jawa Timur. Gunung ini terkenal dengan puncak Ranu Kumbolo, danau kecil yang indah di jalur pendakian, serta pemandangan kawah Jonggring Saloko di puncaknya.
+    Sebagai gunung aktif, Semeru memiliki aktivitas vulkanik yang stabil dengan letusan kecil yang rutin terjadi, namun tetap memiliki potensi bahaya berupa guguran lava pijar dan abu vulkanik . Jalur pendakian utama adalah Trekking via Ranu Pani, yang memerlukan waktu sekitar 2–3 hari untuk mencapai puncak, melalui medan berupa hutan tropis, padang savana, dan lereng berbatu. Gunung Semeru menjadi tujuan populer bagi pendaki pemula maupun berpengalaman karena kombinasi tantangan fisik dan keindahan alam yang spektakuler.
+</p>
+
+<img src="{{ url_for('static', filename='Gambar Gunung/Semeru.jpg') }}" 
+     alt="Gunung Semeru"
+     style="width:80%; max-width:600px; border-radius:10px; margin:15px 0; display:block; margin-left:auto; margin-right:auto;">
+
+
+{% endblock %}

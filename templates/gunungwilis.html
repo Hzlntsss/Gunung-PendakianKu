@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}Gunung Ungaran{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+    <a href="{{ url_for('gunungungaran_page') }}">&larr; Kembali</a>
+    <a href="{{ url_for('home')}}">Berikutnya &rarr;</a>
+</div>
+
+<h1>Gunung Wilis</h1>
+
+<p style="text-align: justify;">
+    Gunung Wilis adalah kompleks pegunungan berapi non-aktif yang terletak di perbatasan enam kabupaten di Jawa Timur: Kediri, Tulungagung, Nganjuk, Madiun, Ponorogo, dan Trenggalek. Puncak tertinggi dari Gunung Wilis adalah Puncak Trogati yang memiliki ketinggian sekitar 2.563 mdpl.
+    Meskipun tidak ada catatan letusan besar dalam sejarah modern, Gunung Wilis memiliki sejarah vulkanik yang signifikan. Diperkirakan pernah terjadi letusan pada abad ke-17, sekitar tahun 1641, meskipun catatan resmi mengenai hal ini belum ditemukan. Selain itu, terdapat laporan mengenai dentuman keras yang diduga berasal dari Gunung Wilis, menunjukkan adanya aktivitas seismik di kawasan tersebut.
+</p>
+
+<img src="{{ url_for('static', filename='Gambar Gunung/Wilis.jpg') }}" 
+     alt="Gunung Wilis"
+     style="width:80%; max-width:600px; border-radius:10px; margin:15px 0; display:block; margin-left:auto; margin-right:auto;">
+
+
+{% endblock %}

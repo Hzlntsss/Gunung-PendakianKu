@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Gunung App{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="header">
+        <p>
+            <span class="icon-gunung">🌋</span>
+            <strong>Gunung PendakianKu</strong>
+        </p>
+    </div>
+
+    <div class="navbar">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('perbandingan') }}">Perbandingan</a>
+        <a href="{{ url_for('peringkat') }}">Peringkat Pendakian</a>
+        <a href="{{ url_for('prediksi') }}">Prediksi Cuaca</a>
+        <a href="{{ url_for('rekomendasi') }}">Rekomendasi Pendakian</a>
+        <a href="{{ url_for('data_page') }}">Data</a>
+    </div>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+</body>
+</html>

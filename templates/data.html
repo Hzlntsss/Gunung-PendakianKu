@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+{% block title %}Data{% endblock %}
+
+{% block content %}
+<h2>Upload Data Mentah Stasiun</h2>
+
+<form method="POST" enctype="multipart/form-data" action="{{ url_for('data_page') }}">
+  <label for="station">Pilih Stasiun:</label>
+  <select name="station" required>
+    <option value="">-- Pilih Stasiun --</option>
+    <option>Stasiun Geofisika Bandung</option>
+    <option>Stasiun Geofisika Banjarnegara</option>
+    <option>Stasiun Geofisika Malang</option>
+    <option>Stasiun Geofisika Nganjuk</option>
+    <option>Stasiun Geofisika Pasuruan</option>
+    <option>Stasiun Geofisika Sleman</option>
+    <option>Stasiun Klimatologi Jawa Barat</option>
+    <option>Stasiun Klimatologi Jawa Tengah</option>
+    <option>Stasiun Meteorologi Banyuwangi</option>
+    <option>Stasiun Meteorologi Citeko</option>
+    <option>Stasiun Meteorologi Dhoho</option>
+    <option>Stasiun Meteorologi Kertajati</option>
+    <option>Stasiun Meteorologi Maritim Serang</option>
+    <option>Stasiun Meteorologi Maritim Tegal</option>
+  </select>
+
+  <br><br>
+  <input type="file" name="file" accept=".xls,.xlsx" required>
+  <button type="submit">Upload & Proses</button>
+</form>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <p class="alert alert-{{ category }}">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<hr>
+
+<h3>Data Mentah:</h3>
+<ul>
+  {% for f in uploaded_files %}
+    <li>{{ f }}</li>
+  {% else %}
+    <li><em>Belum ada file mentah.</em></li>
+  {% endfor %}
+</ul>
+
+<h3>Data Bersih (Siap Model):</h3>
+<ul>
+  {% for f in cleaned_files %}
+    <li>{{ f }}</li>
+  {% else %}
+    <li><em>Belum ada data bersih.</em></li>
+  {% endfor %}
+</ul>
+{% endblock %}

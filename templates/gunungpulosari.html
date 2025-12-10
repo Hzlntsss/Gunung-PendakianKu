@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}Gunung Pulosari{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+    <a href="{{ url_for('gunungprau_page') }}">&larr; Kembali</a>
+    <a href="{{ url_for('gunungsalak_page')}}">Berikutnya &rarr;</a>
+</div>
+
+<h1>Gunung Pulosari</h1>
+
+<p style="text-align: justify;">
+    Gunung Pulosari adalah stratovolcano aktif yang terletak di Kabupaten Pandeglang, Provinsi Banten, dengan ketinggian sekitar 1.346 mdpl. Gunung ini dikenal dengan kawah aktif di dinding kaldera setinggi 300 meter, meskipun tidak ada catatan letusan besar dalam sejarah modern. Aktivitas vulkanik berupa solfatara (emis gas belerang) masih dapat ditemukan di kawasan ini.
+Sebagai destinasi pendakian, Gunung Pulosari menawarkan jalur yang menantang namun dapat diakses oleh pendaki pemula. Pendakian menuju puncak dapat ditempuh dalam waktu sekitar 2–3 jam, dengan medan berbatu dan tanjakan curam. Di sepanjang jalur, terdapat pemandangan alam yang memukau, termasuk kawah aktif yang menjadi daya tarik utama bagi para pendaki.
+</p>
+
+<img src="{{ url_for('static', filename='Gambar Gunung/Pulosari.jpg') }}" 
+     alt="Gunung Pulosari"
+     style="width:80%; max-width:600px; border-radius:10px; margin:15px 0; display:block; margin-left:auto; margin-right:auto;">
+
+
+{% endblock %}

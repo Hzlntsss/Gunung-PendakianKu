@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block title %}Gunung Gede{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+    <a href="{{ url_for('gunungciremai_page') }}">&larr; Kembali</a>
+    <a href="{{ url_for('gunungijen_page')}}">Berikutnya &rarr;</a>
+</div>
+
+<h1>Gunung Gede</h1>
+
+<p style="text-align: justify;">
+Gunung Gede merupakan gunung berapi aktif yang terletak di wilayah Taman Nasional Gunung Gede Pangrango, Jawa Barat. 
+Gunung ini memiliki ketinggian sekitar 2.958 meter di atas permukaan laut (mdpl) dan menjadi salah satu destinasi pendakian paling populer di Pulau Jawa. 
+Jalur pendakian yang sering digunakan antara lain melalui Cibodas, Gunung Putri, dan Selabintana. 
+Setiap tahunnya, ribuan pendaki melakukan aktivitas pendakian ke Gunung Gede, baik untuk kepentingan wisata alam, penelitian, maupun kegiatan keagamaan dan budaya.
+</p>
+
+<img src="{{ url_for('static', filename='Gambar Gunung/Gede.jpg') }}" 
+     alt="Gunung Gede"
+     style="width:80%; max-width:600px; border-radius:10px; margin:15px 0; display:block; margin-left:auto; margin-right:auto;">
+
+
+{% endblock %}

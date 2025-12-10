@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}Gunung Bromo{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+    <a href="{{ url_for('home') }}">&larr; Kembali</a>
+    <a href="{{ url_for('gunungciremai_page') }}">Berikutnya &rarr;</a>
+</div>
+
+<h1>Gunung Bromo</h1>
+
+<p style="text-align: justify;">
+Gunung Bromo adalah salah satu gunung berapi paling terkenal di Indonesia yang terletak di Jawa Timur. Gunung ini memiliki ketinggian sekitar 2.329 meter di atas permukaan laut dan merupakan bagian dari Taman Nasional Bromo Tengger Semeru. 
+Bromo terkenal dengan pemandangan matahari terbitnya yang memukau serta lautan pasir yang luas di sekitarnya, menjadikannya destinasi populer bagi wisatawan domestik dan mancanegara. 
+Aktivitas vulkaniknya yang relatif stabil juga memungkinkan pendakian yang aman, dengan kawah yang dapat diakses melalui jalur trekking dan kendaraan.
+</p>
+
+<img src="{{ url_for('static', filename='Gambar Gunung/Bromo.jpg') }}" 
+     alt="Gunung Bromo"
+     style="width:80%; max-width:600px; border-radius:10px; margin:15px 0; display:block; margin-left:auto; margin-right:auto;">
+
+
+{% endblock %}

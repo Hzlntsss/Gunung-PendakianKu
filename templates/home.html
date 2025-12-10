@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h1>Selamat datang di Gunung PendakianKu</h1>
+<br><b>Gunung PendakianKu</b> adalah sebuah web yang membantu Anda mengeksplorasi data gunung, memprediksi variabel cuaca, memberikan informasi kelayakan pendakian.</br>
+<p>Pilih menu di atas untuk melihat:</p>
+<ul>
+    <li>Deskripsi Dari Daftar Gunung</li>
+    <li>Perbandingan SVR vs XGBoost</li>
+    <li>Peringkat Kelayakan Pendakian</li>
+    <li>Prediksi Cuaca</li>
+    <li>Rekomendasi Kelayakan Pendakian</li>
+</ul>
+
+<h2>Daftar Gunung:</h2>
+<p><strong>*Klik nama gunung untuk melihat detail</strong></p>
+
+<ul>
+    <li><a href="{{ url_for('gunungbromo_page') }}">Gunung Bromo</a></li>
+    <li><a href="{{ url_for('gunungciremai_page') }}">Gunung Ciremai</a></li>
+    <li><a href="{{ url_for('gununggede_page') }}">Gunung Gede</a></li>
+    <li><a href="{{ url_for('gunungijen_page') }}">Gunung Ijen</a></li>
+    <li><a href="{{ url_for('gunungkelud_page') }}">Gunung Kelud</a></li>
+    <li><a href="{{ url_for('gunungmerapi_page') }}">Gunung Merapi</a></li>
+    <li><a href="{{ url_for('gunungpapandayan_page') }}">Gunung Papandayan</a></li>
+    <li><a href="{{ url_for('gunungprau_page') }}">Gunung Prau</a></li>
+    <li><a href="{{ url_for('gunungpulosari_page') }}">Gunung Pulosari</a></li>
+    <li><a href="{{ url_for('gunungsalak_page') }}">Gunung Salak</a></li>
+    <li><a href="{{ url_for('gunungsemeru_page') }}">Gunung Semeru</a></li>
+    <li><a href="{{ url_for('gunungslamet_page') }}">Gunung Slamet</a></li>
+    <li><a href="{{ url_for('gunungungaran_page') }}">Gunung Ungaran</a></li>
+    <li><a href="{{ url_for('gunungwilis_page') }}">Gunung Wilis</a></li>
+</ul>
+{% endblock %}

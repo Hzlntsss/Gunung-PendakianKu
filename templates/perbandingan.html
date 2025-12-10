@@ -1,0 +1,69 @@
+{% extends "layout.html" %}
+
+{% block title %}Perbandingan Model{% endblock %}
+
+{% block content %}
+<h1>Perbandingan SVR vs XGBoost</h1>
+<p>Pilih stasiun di bawah untuk menampilkan grafik perbandingan model SVR dengan XGBoost.
+    <br>SVR (C: 100, epsilon: 0.01, dan gamma: 0.001)
+    <br>XGBoost (learning_rate: 0.01, n_estimators: 1200, max_depth: 4, min_child_weight: 1, subsampe: 0.9, cosample_bytree:0.9, gamma: 0, reg_alpha: 0, dan reg_lamba: 1)</br>
+</p>
+
+<form method="POST" style="margin-bottom: 30px; text-align:center;">
+    <label for="stasiun"><strong>Pilih Stasiun:</strong></label>
+    <select name="stasiun" id="stasiun">
+        {% for stasiun in stasiun_list %}
+            <option value="{{ stasiun }}" {% if stasiun == selected_stasiun %}selected{% endif %}>
+                {{ stasiun }}
+            </option>
+        {% endfor %}
+    </select>
+    <button type="submit">Tampilkan</button>
+</form>
+
+<hr>
+
+{% if selected_stasiun %}
+    <h2 style="text-align:center; margin-bottom:20px;">Hasil Perbandingan untuk {{ selected_stasiun }}</h2>
+
+    {% if plots %}
+        {% for plot in plots %}
+            <div class="plot-section">
+                {% if plot.target == 'TN' %}
+                    {% set key_label = 'Suhu Minimum' %}
+                {% elif plot.target == 'TX' %}
+                    {% set key_label = 'Suhu Maksimum' %}
+                {% elif plot.target == 'TAVG' %}
+                    {% set key_label = 'Suhu Rata-rata' %}
+                {% elif plot.target == 'RH_AVG' %}
+                    {% set key_label = 'Kelembapan Rata-rata' %}
+                {% elif plot.target == 'RR' %}
+                    {% set key_label = 'Curah Hujan' %}
+                {% elif plot.target == 'SS' %}
+                    {% set key_label = 'Lama Penyinaran' %}
+                {% elif plot.target == 'FF_X' %}
+                    {% set key_label = 'Kecepatan Angin Maksimum' %}
+                {% elif plot.target == 'FF_AVG' %}
+                    {% set key_label = 'Kecepatan Angin Rata-rata' %}
+                {% else %}
+                    {% set key_label = plot.target %}
+                {% endif %}
+                <h2 style="text-align:center;">{{ key_label }}</h2>
+                <div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap;">
+                    <div style="flex: 0 0 45%; text-align:center;">
+                        <p><strong>SVR (R² = {{ plot.r2_svr | round(3) }})</strong></p>
+                        <img src="data:image/png;base64,{{ plot.svr_plot }}" alt="SVR Plot {{ plot.target }}">
+                    </div>
+                    <div style="flex: 0 0 45%; text-align:center;">
+                        <p><strong>XGBoost (R² = {{ plot.r2_xgb | round(3) }})</strong></p>
+                        <img src="data:image/png;base64,{{ plot.xgb_plot }}" alt="XGBoost Plot {{ plot.target }}">
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p style="text-align:center; color:red;">Maaf, data atau model untuk stasiun ini belum tersedia.</p>
+    {% endif %}
+{% endif %}
+
+{% endblock %}

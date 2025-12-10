@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}Gunung Merapi{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+    <a href="{{ url_for('gunungkelud_page') }}">&larr; Kembali</a>
+    <a href="{{ url_for('gunungpapandayan_page')}}">Berikutnya &rarr;</a>
+</div>
+
+<h1>Gunung Merapi</h1>
+
+<p style="text-align: justify;">
+    Gunung Merapi adalah stratovolcano aktif yang terletak di perbatasan Provinsi Jawa Tengah dan Daerah Istimewa Yogyakarta, Indonesia, dengan ketinggian puncak sekitar 2.930 mdpl. Merapi dikenal sebagai salah satu gunung api paling aktif di dunia, dengan lebih dari 70 kali letusan tercatat sejak tahun 1548 
+Tiga jalur pendakian utama menuju puncak Merapi adalah Selo, Babadan, dan Kineharjo. Namun, sejak erupsi besar pada tahun 2010, dua jalur Babadan dan Kineharjo ditutup karena dampak erupsi tersebut. Saat ini, Jalur Selo menjadi satu-satunya jalur resmi yang digunakan pendaki, dimulai dari Desa Selo di ketinggian sekitar 1.600 mdpl dan memerlukan waktu pendakian sekitar 4–5 jam menuju puncak.
+</p>
+
+<img src="{{ url_for('static', filename='Gambar Gunung/Merapi.jpg') }}" 
+     alt="Gunung Merapi"
+     style="width:80%; max-width:600px; border-radius:10px; margin:15px 0; display:block; margin-left:auto; margin-right:auto;">
+
+
+{% endblock %}

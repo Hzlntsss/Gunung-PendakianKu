@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% block title %}Gunung Prau{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+    <a href="{{ url_for('gunungpapandayan_page') }}">&larr; Kembali</a>
+    <a href="{{ url_for('gunungpulosari_page')}}">Berikutnya &rarr;</a>
+</div>
+
+<h1>Gunung Prau</h1>
+
+<p style="text-align: justify;">
+    Gunung Prau adalah gunung dengan ketinggian sekitar 2.565 mdpl, terletak di kawasan Dataran Tinggi Dieng, Jawa Tengah, Indonesia. Secara administratif, gunung ini berada di perbatasan antara empat kabupaten: Wonosobo, Batang, Kendal, dan Temanggung. Gunung Prau dikenal dengan pemandangan sabana luas di puncaknya yang menyerupai bukit Teletubbies, serta panorama matahari terbit (sunrise) yang memukau, menjadikannya salah satu destinasi favorit bagi pendaki dan wisatawan. Pendakian ke puncak dapat ditempuh melalui beberapa jalur resmi, termasuk jalur dari Dieng, Patak Banteng, Kalilembu, Dwarawati, Wates, dan Igirmranak, dengan waktu tempuh sekitar 3–4 jam dari basecamp terdekat. Medan pendakian yang relatif ringan dan aksesibilitas yang mudah menjadikan Gunung Prau pilihan populer bagi pendaki pemula maupun berpengalaman. Selain itu, gunung ini juga menawarkan pemandangan langit malam yang indah, termasuk fenomena milky way, serta keindahan alam lainnya yang memikat para pengunjung.
+</p>
+
+<img src="{{ url_for('static', filename='Gambar Gunung/Prau.jpg') }}" 
+     alt="Gunung Prau"
+     style="width:80%; max-width:600px; border-radius:10px; margin:15px 0; display:block; margin-left:auto; margin-right:auto;">
+
+
+{% endblock %}

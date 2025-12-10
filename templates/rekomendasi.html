@@ -1,0 +1,171 @@
+{% extends "layout.html" %}
+{% block title %}Rekomendasi Pendakian{% endblock %}
+
+{% block content %}
+<h2>Rekomendasi Kelayakan Pendakian Gunung</h2>
+
+<form method="POST">
+    <label>Pilih Gunung:</label>
+    <select name="stasiun" required>
+        <option value="" disabled {% if not selected_stasiun %}selected{% endif %}>-- Pilih Gunung --</option>
+        <option value="Stasiun Geofisika Pasuruan" {% if selected_stasiun == "Stasiun Geofisika Pasuruan" %}selected{% endif %}>Gunung Bromo</option>
+        <option value="Stasiun Meteorologi Kertajati" {% if selected_stasiun == "Stasiun Meteorologi Kertajati" %}selected{% endif %}>Gunung Ciremai</option>
+        <option value="Stasiun Meteorologi Citeko" {% if selected_stasiun == "Stasiun Meteorologi Citeko" %}selected{% endif %}>Gunung Gede</option>
+        <option value="Stasiun Meteorologi Banyuwangi" {% if selected_stasiun == "Stasiun Meteorologi Banyuwangi" %}selected{% endif %}>Gunung Ijen</option>
+        <option value="Stasiun Meteorologi Dhoho" {% if selected_stasiun == "Stasiun Meteorologi Dhoho" %}selected{% endif %}>Gunung Kelud</option>
+        <option value="Stasiun Geofisika Sleman" {% if selected_stasiun == "Stasiun Geofisika Sleman" %}selected{% endif %}>Gunung Merapi</option>
+        <option value="Stasiun Geofisika Bandung" {% if selected_stasiun == "Stasiun Geofisika Bandung" %}selected{% endif %}>Gunung Papandayan</option>
+        <option value="Stasiun Geofisika Banjarnegara" {% if selected_stasiun == "Stasiun Geofisika Banjarnegara" %}selected{% endif %}>Gunung Prau</option>
+        <option value="Stasiun Meteorologi Maritim Serang" {% if selected_stasiun == "Stasiun Meteorologi Maritim Serang" %}selected{% endif %}>Gunung Pulosari</option>
+        <option value="Stasiun Klimatologi Jawa Barat" {% if selected_stasiun == "Stasiun Klimatologi Jawa Barat" %}selected{% endif %}>Gunung Salak</option>
+        <option value="Stasiun Geofisika Malang" {% if selected_stasiun == "Stasiun Geofisika Malang" %}selected{% endif %}>Gunung Semeru</option>
+        <option value="Stasiun Meteorologi Maritim Tegal" {% if selected_stasiun == "Stasiun Meteorologi Maritim Tegal" %}selected{% endif %}>Gunung Slamet</option>
+        <option value="Stasiun Klimatologi Jawa Tengah" {% if selected_stasiun == "Stasiun Klimatologi Jawa Tengah" %}selected{% endif %}>Gunung Ungaran</option>
+        <option value="Stasiun Geofisika Nganjuk" {% if selected_stasiun == "Stasiun Geofisika Nganjuk" %}selected{% endif %}>Gunung Wilis</option>
+    </select>
+
+    <label>Pilih Tanggal Pendakian:</label>
+    <input type="date" name="tanggal" value="{{ selected_date if selected_date else today }}" required>
+    <button type="submit">Cek Kelayakan</button>
+</form>
+
+<p style="font-style: italic; color: #555; margin-top: 10px;">
+    <b>Catatan:</b> Hasil yang ditampilkan berdasarkan data dari 
+    <b>stasiun cuaca terdekat dengan masing-masing gunung</b> pada tanggal yang dipilih.
+</p>
+
+{% if result %}
+    <hr>
+    {% if selected_stasiun == "Stasiun Geofisika Pasuruan" %}
+        {% set gunung = "Gunung Bromo" %}
+    {% elif selected_stasiun == "Stasiun Meteorologi Kertajati" %}
+        {% set gunung = "Gunung Ciremai" %}
+    {% elif selected_stasiun == "Stasiun Meteorologi Citeko" %}
+        {% set gunung = "Gunung Gede" %}
+    {% elif selected_stasiun == "Stasiun Meteorologi Banyuwangi" %}
+        {% set gunung = "Gunung Ijen" %}
+    {% elif selected_stasiun == "Stasiun Meteorologi Dhoho" %}
+        {% set gunung = "Gunung Kelud" %}
+    {% elif selected_stasiun == "Stasiun Geofisika Sleman" %}
+        {% set gunung = "Gunung Merapi" %}
+    {% elif selected_stasiun == "Stasiun Geofisika Bandung" %}
+        {% set gunung = "Gunung Papandayan" %}
+    {% elif selected_stasiun == "Stasiun Geofisika Banjarnegara" %}
+        {% set gunung = "Gunung Prau" %}
+    {% elif selected_stasiun == "Stasiun Meteorologi Maritim Serang" %}
+        {% set gunung = "Gunung Pulosari" %}
+    {% elif selected_stasiun == "Stasiun Klimatologi Jawa Barat" %}
+        {% set gunung = "Gunung Salak" %}
+    {% elif selected_stasiun == "Stasiun Geofisika Malang" %}
+        {% set gunung = "Gunung Semeru" %}
+    {% elif selected_stasiun == "Stasiun Meteorologi Maritim Tegal" %}
+        {% set gunung = "Gunung Slamet" %}
+    {% elif selected_stasiun == "Stasiun Klimatologi Jawa Tengah" %}
+        {% set gunung = "Gunung Ungaran" %}
+    {% elif selected_stasiun == "Stasiun Geofisika Nganjuk" %}
+        {% set gunung = "Gunung Wilis" %}
+    {% endif %}
+
+    <h3>{{ gunung }} ({{ selected_stasiun }}) – {{ selected_date | datetimeformat }}</h3>
+    <hr>
+
+    <h3>Prediksi SVR</h3>
+    <h4>Status: 
+        {% if result.status_svr == "Layak" %}
+            <span style="color:green;">Layak ✅</span>
+        {% else %}
+            <span style="color:red;">Tidak Layak ❌</span>
+        {% endif %}
+    </h4>
+
+    {% if result.status_svr == "Layak" %}
+    <p style="font-size:16px; color:#2e7d32;">
+        {{ gunung }} pada tanggal {{ selected_date | datetimeformat }} layak untuk dilakukan pendakian. Selamat mendaki dan tetap berhati-hati!
+    </p>
+    {% endif %}
+
+    {% if result.explanation_svr %}
+    <h5>Penjelasan:</h5>
+    <ul>
+        {% for exp in result.explanation_svr %}
+        <li>{{ exp }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <hr>
+
+    <h3>Prediksi XGBoost</h3>
+    <h4>Status: 
+        {% if result.status_xgb == "Layak" %}
+            <span style="color:green;">Layak ✅</span>
+        {% else %}
+            <span style="color:red;">Tidak Layak ❌</span>
+        {% endif %}
+    </h4>
+    {% if result.status_xgb == "Layak" %}
+    <p style="font-size:16px; color:#2e7d32;">
+        {{ gunung }} pada tanggal {{ selected_date | datetimeformat }} layak untuk dilakukan pendakian. Selamat mendaki dan tetap berhati-hati!
+    </p>
+    {% endif %}
+    {% if result.explanation_xgb %}
+    <h5>Penjelasan:</h5>
+    <ul>
+        {% for exp in result.explanation_xgb %}
+        <li>{{ exp }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if result.status_svr == "Tidak Layak" or result.status_xgb == "Tidak Layak" %}
+        <hr>
+        <h3 style="color:#b71c1c;">Rekomendasi Gunung Alternatif </h3>
+        {% if rekomendasi_lain %}
+            <hr>
+            <h3>Rekomendasi Alternatif</h3>
+            {% if rekomendasi_lain[0] == "Tidak ada gunung/stasiun lain yang layak pada tanggal tersebut." %}
+                <p>{{ rekomendasi_lain[0] }}</p>
+            {% else %}
+                <p>Karena lokasi yang dipilih tidak layak, berikut rekomendasi alternatif yang layak untuk pendakian pada tanggal yang sama:</p>
+                <ul>
+                    {% for r in rekomendasi_lain %}
+                    <li>
+                        {% if r == "Stasiun Geofisika Pasuruan" %}
+                            Gunung Bromo
+                        {% elif r == "Stasiun Meteorologi Kertajati" %}
+                            Gunung Ciremai
+                        {% elif r == "Stasiun Meteorologi Citeko" %}
+                            Gunung Gede
+                        {% elif r == "Stasiun Meteorologi Banyuwangi" %}
+                            Gunung Ijen
+                        {% elif r == "Stasiun Meteorologi Dhoho" %}
+                            Gunung Kelud
+                        {% elif r == "Stasiun Geofisika Sleman" %}
+                            Gunung Merapi
+                        {% elif r == "Stasiun Geofisika Bandung" %}
+                            Gunung Papandayan
+                        {% elif r == "Stasiun Geofisika Banjarnegara" %}
+                            Gunung Prau
+                        {% elif r == "Stasiun Meteorologi Maritim Serang" %}
+                            Gunung Pulosari
+                        {% elif r == "Stasiun Klimatologi Jawa Barat" %}
+                            Gunung Salak
+                        {% elif r == "Stasiun Geofisika Malang" %}
+                            Gunung Semeru
+                        {% elif r == "Stasiun Meteorologi Maritim Tegal" %}
+                            Gunung Slamet
+                        {% elif r == "Stasiun Klimatologi Jawa Tengah" %}
+                            Gunung Ungaran
+                        {% elif r == "Stasiun Geofisika Nganjuk" %}
+                            Gunung Wilis
+                        {% else %}
+                            {{ r }}
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endif %}
+    {% endif %}
+{% endif %}
+{% endblock %}

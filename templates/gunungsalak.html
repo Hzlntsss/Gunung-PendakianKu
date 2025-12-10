@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}Gunung Salak{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+    <a href="{{ url_for('gunungpulosari_page') }}">&larr; Kembali</a>
+    <a href="{{ url_for('gunungsemeru_page')}}">Berikutnya &rarr;</a>
+</div>
+
+<h1>Gunung Salak</h1>
+
+<p style="text-align: justify;">
+    Gunung Salak merupakan gunung api purba yang terletak di perbatasan Kecamatan Tamansari, Kabupaten Bogor, dan Kecamatan Cicurug, Kabupaten Sukabumi, Jawa Barat, dengan ketinggian sekitar 2.211 mdpl. Gunung ini termasuk kompleks vulkanik yang telah mengalami erosi selama ribuan tahun, membentuk beberapa puncak yang eksotis.
+    Gunung Salak terkenal dengan keindahan alamnya, termasuk kawah-kawah aktif seperti Kawah Ratu, Kawah Cikuluwung Putri, serta Hutan Mati, dengan Kawah Ratu menjadi salah satu daya tarik utama karena aktivitas fumarol yang menghasilkan asap belerang. Sebagai destinasi pendakian, Gunung Salak menawarkan jalur yang menantang, termasuk melalui Bumi Perkemahan Gunung Bunder, Pasir Reungit, dan Bumi Perkemahan Cengkuang, melewati hutan lebat, sungai kecil, dan medan berbatu, sehingga menjadi pilihan populer bagi para pendaki pemula maupun berpengalaman.
+</p>
+
+<img src="{{ url_for('static', filename='Gambar Gunung/Salak.jpg') }}" 
+     alt="Gunung Salak"
+     style="width:80%; max-width:600px; border-radius:10px; margin:15px 0; display:block; margin-left:auto; margin-right:auto;">
+
+
+{% endblock %}

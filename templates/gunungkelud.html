@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% block title %}Gunung Kelud{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+    <a href="{{ url_for('gunungijen_page') }}">&larr; Kembali</a>
+    <a href="{{ url_for('gunungmerapi_page')}}">Berikutnya &rarr;</a>
+</div>
+
+<h1>Gunung Kelud</h1>
+
+<p style="text-align: justify;">
+    Gunung Kelud adalah stratovolcano aktif yang terletak di perbatasan Kabupaten Kediri, Blitar, dan Malang, Jawa Timur, dengan ketinggian sekitar 1.731 mdpl. Gunung ini dikenal dengan aktivitas vulkaniknya yang tinggi, termasuk letusan besar pada tahun 1919 yang menyebabkan lebih dari 5.000 korban jiwa dan letusan terbaru pada 13 Februari 2014 yang mempengaruhi wilayah hingga 500 km dari kawahnya.
+</p>
+
+<img src="{{ url_for('static', filename='Gambar Gunung/Kelud.jpg') }}" 
+     alt="Gunung Kelud"
+     style="width:80%; max-width:600px; border-radius:10px; margin:15px 0; display:block; margin-left:auto; margin-right:auto;">
+
+
+{% endblock %}

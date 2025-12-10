@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}Gunung Ungaran{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+    <a href="{{ url_for('gunungslamet_page') }}">&larr; Kembali</a>
+    <a href="{{ url_for('gunungwilis_page')}}">Berikutnya &rarr;</a>
+</div>
+
+<h1>Gunung Ungaran</h1>
+
+<p style="text-align: justify;">
+    Gunung Ungaran adalah gunung berapi tipe stratovolcano yang terletak di Kabupaten Semarang, Jawa Tengah, dengan ketinggian sekitar 2.050 mdpl. Meskipun tidak ada catatan aktivitas vulkanik dalam sejarah modern, terdapat dua ladang fumarol aktif di sisi selatan gunung, menunjukkan potensi aktivitas geotermal bawah permukaan.
+    Sebagai destinasi pendakian, Gunung Ungaran menawarkan beberapa jalur resmi yang menarik. Jalur Parantunan di Desa Gintungan, Kecamatan Bandungan, merupakan jalur yang relatif landai dan cocok untuk pendaki pemula. Jalur ini memiliki lima pos pendakian dan memungkinkan pendaki untuk mencapai tiga puncak utama: Puncak Bondolan, Puncak Rider, dan Puncak Botak. Jalur Mawar juga populer di kalangan pendaki, menawarkan pemandangan alam yang menakjubkan sepanjang perjalanan.
+</p>
+
+<img src="{{ url_for('static', filename='Gambar Gunung/Ungaran.jpg') }}" 
+     alt="Gunung Ungaran"
+     style="width:80%; max-width:600px; border-radius:10px; margin:15px 0; display:block; margin-left:auto; margin-right:auto;">
+
+
+{% endblock %}

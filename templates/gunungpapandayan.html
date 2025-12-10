@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}Gunung Papandayan{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+    <a href="{{ url_for('gunungmerapi_page') }}">&larr; Kembali</a>
+    <a href="{{ url_for('gunungprau_page')}}">Berikutnya &rarr;</a>
+</div>
+
+<h1>Gunung Papandayan</h1>
+
+<p style="text-align: justify;">
+    Gunung Papandayan merupakan gunung api aktif bertipe stratovolcano yang berada di Kecamatan Cisurupan, Kabupaten Garut, Jawa Barat. Gunung ini memiliki ketinggian sekitar 2.665 meter di atas permukaan laut (mdpl) dan berlokasi sekitar 70 km sebelah tenggara Kota Bandung.
+    Gunung ini terkenal karena keindahan alamnya yang menawan, termasuk sejumlah kawah aktif seperti Kawah Baru, Kawah Emas, Kawah Pengantin, dan Kawah Nangklak. Selain itu, terdapat area unik yang dikenal sebagai Hutan Mati, yang menjadi salah satu daya tarik utama bagi wisatawan. Sebagai tujuan pendakian, Gunung Papandayan menawarkan jalur yang relatif mudah dan dapat ditempuh dalam waktu sekitar 4–6 jam menuju puncak. Kondisi ini menjadikan gunung tersebut populer di kalangan pendaki, baik pemula maupun yang sudah berpengalaman.
+</p>
+
+<img src="{{ url_for('static', filename='Gambar Gunung/Papandayan.jpg') }}" 
+     alt="Gunung Papandayan"
+     style="width:80%; max-width:600px; border-radius:10px; margin:15px 0; display:block; margin-left:auto; margin-right:auto;">
+
+
+{% endblock %}

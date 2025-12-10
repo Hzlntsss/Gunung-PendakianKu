@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}Gunung Slamet{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+    <a href="{{ url_for('gunungsemeru_page') }}">&larr; Kembali</a>
+    <a href="{{ url_for('gunungungaran_page')}}">Berikutnya &rarr;</a>
+</div>
+
+<h1>Gunung Slamet</h1>
+
+<p style="text-align: justify;">
+    Gunung Slamet merupakan gunung berapi aktif tipe stratovolcano dengan ketinggian 3.432 mdpl, menjadikannya puncak tertinggi di Jawa Tengah dan kedua tertinggi di Pulau Jawa. Terletak di perbatasan lima kabupaten, gunung ini memiliki empat kawah utama dan lebih dari tiga puluh kerucut kecil di lerengnya. Gunung Slamet menunjukkan aktivitas vulkanik yang signifikan, sehingga potensi bahaya seperti lontaran material pijar, abu vulkanik, dan lahar perlu diwaspadai.
+    Gunung ini menjadi tujuan pendakian populer dengan jalur resmi seperti Bambangan, Guci, Dukuhliwung, dan Baturaden, yang memerlukan persiapan fisik dan mental matang. Pendakian biasanya memakan waktu 2–3 hari tergantung jalur dan kondisi cuaca.
+</p>
+
+<img src="{{ url_for('static', filename='Gambar Gunung/Slamet.jpg') }}" 
+     alt="Gunung Slamet"
+     style="width:80%; max-width:600px; border-radius:10px; margin:15px 0; display:block; margin-left:auto; margin-right:auto;">
+
+
+{% endblock %}

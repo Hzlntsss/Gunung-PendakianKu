@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+{% block title %}Peringkat Gunung{% endblock %}
+
+{% block content %}
+<h2>Peringkat Gunung Berdasarkan Tanggal</h2>
+
+<form method="POST">
+    <label>Pilih Tanggal:</label>
+    <input type="date" name="tanggal" value="{{ selected_date if selected_date else today }}" required>
+    <button type="submit">Tampilkan</button>
+</form>
+<p style="font-style: italic; color: #555; margin-top: 10px;">
+    <b>Catatan:</b> Hasil peringkat yang ditampilkan berdasarkan data dari 
+    <b>stasiun cuaca terdekat dengan masing-masing gunung</b> pada tanggal yang dipilih.
+</p>
+<br></br>
+
+{% if ranking_svr %}
+    <table border="1" cellpadding="5" cellspacing="0" style="width:100%">
+        <tr>
+            <th>Rank</th>
+            <th>SVR</th>
+            <th>Skor(1-8)</th>
+            <th>XGBoost</th>
+            <th>Skor(1-8)</th>
+        </tr>
+        {% set stasiun_map = {
+            "Stasiun Geofisika Pasuruan": "Gunung Bromo",
+            "Stasiun Meteorologi Kertajati": "Gunung Ciremai",
+            "Stasiun Meteorologi Citeko": "Gunung Gede",
+            "Stasiun Meteorologi Banyuwangi": "Gunung Ijen",
+            "Stasiun Meteorologi Dhoho": "Gunung Kelud",
+            "Stasiun Geofisika Sleman": "Gunung Merapi",
+            "Stasiun Geofisika Bandung": "Gunung Papandayan",
+            "Stasiun Geofisika Banjarnegara": "Gunung Prau",
+            "Stasiun Meteorologi Maritim Serang": "Gunung Pulosari",
+            "Stasiun Klimatologi Jawa Barat": "Gunung Salak",
+            "Stasiun Geofisika Malang": "Gunung Semeru",
+            "Stasiun Meteorologi Maritim Tegal": "Gunung Slamet",
+            "Stasiun Klimatologi Jawa Tengah": "Gunung Ungaran",
+            "Stasiun Geofisika Nganjuk": "Gunung Wilis"
+        } %}
+        {% for i in range(ranking_svr|length) %}
+        <tr>
+            <td style="text-align:center;">{{ i + 1 }}</td>
+            <td>{{ stasiun_map.get(ranking_svr[i].stasiun, ranking_svr[i].stasiun) }}</td>
+            <td style="text-align:center;">{{ ranking_svr[i].svr }}</td>
+            <td>{{ stasiun_map.get(ranking_xgb[i].stasiun, ranking_xgb[i].stasiun) }}</td>
+            <td style="text-align:center;">{{ ranking_xgb[i].xgb }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endif %}
+{% endblock %}
